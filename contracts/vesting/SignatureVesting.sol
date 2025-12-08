@@ -35,11 +35,11 @@ contract SignatureVesting is Ownable, IVesting {
 
     function canClaimTokens(
         uint256 amount,
-        uint256 nonce,
+        uint256 id,
         bytes calldata signature
     ) private view returns (bool) {
         bytes32 message = keccak256(
-            abi.encodePacked(msg.sender, amount, nonce, address(this))
+            abi.encodePacked(msg.sender, amount, id, address(this))
         );
         bytes32 ethHash = toEthSignedMessageHash(message);
 

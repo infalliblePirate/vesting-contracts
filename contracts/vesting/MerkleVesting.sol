@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: UNLICENSED
+//SPDX-License-Identifier: MIT
 pragma solidity ^0.8.28;
 
 import "@openzeppelin/contracts/access/Ownable.sol";
@@ -11,7 +11,7 @@ contract MerkleVesting is IVesting, Ownable {
     IERC20 private _token;
     uint256 public immutable cliffTime;
     bytes32 private _merkleRoot;
-    mapping(address => bool) isClaimed;
+    mapping(address => bool) public isClaimed;
 
     constructor(address erc20, uint256 cliff) payable Ownable(msg.sender) {
         _token = IERC20(erc20);

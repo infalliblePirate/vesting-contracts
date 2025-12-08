@@ -9,7 +9,7 @@ import "../interfaces/IVesting.sol";
 contract MappingVesting is IVesting, Ownable {
     IERC20 private _token;
     uint256 public immutable cliffTime;
-    mapping(address => uint256) tokensToClaim;
+    mapping(address => uint256) public tokensToClaim;
 
     constructor(address erc20, uint256 cliff) payable Ownable(msg.sender) {
         _token = IERC20(erc20);
